@@ -1,0 +1,27 @@
+name: 'finance'
+version: '1.0.0'
+config-version: 2
+
+profile: 'finance'
+
+model-paths: ["models"]
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  finance:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+seeds:
+  finance:
+    account_mapping:
+      +column_types:
+        monarch_account_id: varchar
+        mask: varchar
+    opening_balances:
+      +column_types:
+        monarch_account_id: varchar

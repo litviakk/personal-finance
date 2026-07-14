@@ -1,0 +1,3 @@
+monarch_account_id,hledger_account,display_name,institution,mask
+123456789012345678,liabilities:examplebank:credit-card,Example Rewards Card (...1234),Example Bank,1234
+123456789012345679,assets:examplebank:checking,Example Checking (...5678),Example Bank,5678

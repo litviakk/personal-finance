@@ -1,0 +1,48 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Secrets
+.env
+
+# Data — never commit real financial data or session credentials
+*.duckdb
+data/
+!data/.gitkeep
+data/.monarch_session.json
+journal/
+
+# Real bank/card statements and Monarch screenshots — never commit
+statements/
+monarch-screens/
+
+# dbt seeds contain real account names/balances — never commit
+dbt/finance/seeds/account_mapping.csv
+dbt/finance/seeds/opening_balances.csv
+dbt/finance/profiles.yml
+dbt/finance/target/
+dbt/finance/logs/
+dbt/finance/dbt_packages/
+
+# Node / bun / Evidence dashboard build artifacts
+dashboard/node_modules/
+dashboard/.evidence/
+dashboard/.svelte-kit/
+
+# Internal research/planning docs — contain real reconciliation figures,
+# account details, and session-specific notes. Public README covers the
+# architecture instead.
+docs/
+
+# macOS / editor junk
+.DS_Store
+
+# dbt's local anonymous-usage-tracking id, not project config
+dbt/finance/.user.yml

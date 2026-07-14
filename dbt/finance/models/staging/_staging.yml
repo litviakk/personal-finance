@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: monarch
+    schema: main
+    tables:
+      - name: raw_monarch_accounts
+      - name: raw_monarch_transactions
+      - name: raw_monarch_categories

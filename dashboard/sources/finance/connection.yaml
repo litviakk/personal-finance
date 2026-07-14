@@ -1,0 +1,6 @@
+# Points at the project's DuckDB file (built by dbt — see README.md).
+# Evidence reads this read-only; it does not write back to it.
+name: finance
+type: duckdb
+options:
+  filename: ../../../data/finance.duckdb

@@ -1,0 +1,10 @@
+# Copy to profiles.yml (gitignored) in this same directory, or to
+# ~/.dbt/profiles.yml, before running `dbt debug` / `dbt run`.
+
+finance:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../../data/finance.duckdb
+      threads: 4
