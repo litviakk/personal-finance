@@ -139,6 +139,31 @@ def _ensure_tables(con: duckdb.DuckDBPyConnection) -> None:
         )
         """
     )
+    # Keep the dbt Plaid sources present even before the first Plaid link.
+    # The Plaid extractor owns the same schemas and will populate them later.
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS raw_plaid_items (
+            item_id VARCHAR PRIMARY KEY, environment VARCHAR, institution_name VARCHAR,
+            cursor VARCHAR, last_synced_at TIMESTAMP, data JSON
+        )
+    """)
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS raw_plaid_accounts (
+            account_id VARCHAR PRIMARY KEY, item_id VARCHAR, first_synced_at TIMESTAMP,
+            last_synced_at TIMESTAMP, data JSON
+        )
+    """)
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS raw_plaid_transactions (
+            transaction_id VARCHAR PRIMARY KEY, item_id VARCHAR, account_id VARCHAR,
+            first_synced_at TIMESTAMP, last_synced_at TIMESTAMP, data JSON
+        )
+    """)
+    con.execute("""
+        CREATE TABLE IF NOT EXISTS raw_plaid_transaction_removals (
+            transaction_id VARCHAR PRIMARY KEY, item_id VARCHAR, removed_at TIMESTAMP
+        )
+    """)
 
 
 def _upsert(

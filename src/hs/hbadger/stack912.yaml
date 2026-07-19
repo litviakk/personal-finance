@@ -1,0 +1,48 @@
+# stack build plan using GHC 9.12.4
+# https://gitlab.haskell.org/ghc/ghc/-/wikis/migration/9.12
+# https://downloads.haskell.org/ghc/9.12.1/docs/users_guide/9.12.1-notes.html
+# https://downloads.haskell.org/ghc/9.12.2/docs/users_guide/9.12.2-notes.html
+# https://downloads.haskell.org/ghc/9.12.2/docs/users_guide/9.12.3-notes.html
+# https://downloads.haskell.org/ghc/9.12.4/docs/users_guide/9.12.4-notes.html
+
+packages:
+- hledger-lib
+- hledger
+- hledger-ui
+- hledger-web
+
+resolver: nightly-2026-06-01
+
+extra-deps:
+# https://haskell.github.io/security-advisories/advisory/HSEC-2026-0007.html
+# aeson 2.3+ is needed to avoid a memory exhaustion bug/hledger-web vulnerability.
+# Not yet in stackage, allow-newer needed.
+- aeson-2.3.0.0
+- text-iso8601-0.2.0.0
+# #2410 haskeline 0.8.4.0+ is needed for correct ANSI display on Windows.
+# Must pin explicitly because allow-newer: true relaxes lower bounds,
+- haskeline-0.8.4.1
+allow-newer: true
+
+nix:
+  pure: false
+  packages: [perl gmp ncurses zlib]
+
+# ghc-options:
+#   "$locals": -Wno-x-partial
+#   "$locals": -fplugin Debug.Breakpoint
+
+# # for precise profiling, per https://www.tweag.io/posts/2020-01-30-haskell-profiling.html:
+# # apply-ghc-options: everything
+# # rebuild-ghc-options: true
+# # stack build --profile --ghc-options="-fno-prof-auto"
+
+# # tell GHC to write hie files, eg for weeder. Rumoured to be slow.
+# # ghc-options:
+# #   "$locals": -fwrite-ide-info
+
+# # ghc-options:
+# #   "$locals": -ddump-timings
+# #  "$targets": -Werror
+# #  "$everything": -O2
+# #  some-package: -DSOME_CPP_FLAG

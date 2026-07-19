@@ -1,3 +1,9 @@
 [submodule "vendor/monarchmoneycommunity"]
 	path = vendor/monarchmoneycommunity
 	url = https://github.com/bradleyseanf/monarchmoneycommunity.git
+[submodule "vendor/hledger"]
+	path = vendor/hledger
+	url = https://github.com/simonmichael/hledger.git
+[submodule "vendor/ledger"]
+	path = vendor/ledger
+	url = https://github.com/ledger/ledger.git

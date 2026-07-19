@@ -16,6 +16,7 @@ class Config:
     monarch_mfa_secret_key: str | None
     monarch_session_file: Path
     duckdb_path: Path
+    plaid_credentials_file: Path
 
 
 def load_config() -> Config:
@@ -28,5 +29,8 @@ def load_config() -> Config:
         ),
         duckdb_path=Path(
             os.getenv("PF_DUCKDB_PATH", str(PROJECT_ROOT / "data" / "finance.duckdb"))
+        ),
+        plaid_credentials_file=Path(
+            os.getenv("PLAID_CREDENTIALS_FILE", str(PROJECT_ROOT / ".plaid_credentials.json"))
         ),
     )

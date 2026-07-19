@@ -1,19 +1,22 @@
 # pf — Personal Finance Pipeline
 
-A local-first personal finance pipeline: pull transactions from an aggregator (Monarch Money), transform them into double-entry postings with dbt, render a plain-text [hledger](https://hledger.org/) journal, and visualize everything with a local [Evidence](https://evidence.dev/) dashboard.
+A local-first personal finance pipeline: pull transactions from a bank data provider, transform them into double-entry postings with dbt, render a plain-text [hledger](https://hledger.org/) journal, and visualize everything with a local [Evidence](https://evidence.dev/) dashboard.
+
+The project started on Monarch Money and is **migrating to [Plaid](https://plaid.com/)** as the real transaction source. Both extractors currently run side by side; `fct_transaction_reconciliation` compares their output per institution so the cutover can happen once Plaid's data is verified to match.
 
 ## Architecture
 
 ```
-Monarch Money API
+Monarch Money API   +   Plaid API
         ↓  (Python extract, src/pf/extract/)
 raw tables in DuckDB (upserted by id, immutable JSON audit log on disk)
         ↓  (dbt models, dbt/finance/)
-fct_hledger_postings  — double-entry postings, DuckDB is the source of truth
+fct_hledger_postings              — double-entry postings, DuckDB is the source of truth
+fct_transaction_reconciliation    — Monarch ↔ Plaid match/diff, drives the migration
         ↓  (render step, src/pf/render/)
 finance.journal  — a real hledger journal (via hledger's own CSV importer)
         ↓
-Evidence dashboard (dashboard/) reads DuckDB directly — net worth, cash flow, transactions
+Evidence dashboard (dashboard/) reads DuckDB directly — net worth, cash flow, transactions, ingest QA, reconciliation
 ```
 
 Key design decisions:
@@ -41,6 +44,7 @@ cp dbt/finance/seeds/opening_balances.csv.example dbt/finance/seeds/opening_bala
 
 cp dbt/finance/profiles.yml.example dbt/finance/profiles.yml
 cp .env.example .env
+# Create .plaid_credentials.json from .plaid_credentials.json.example when using Plaid.
 ```
 
 ## Usage
@@ -48,6 +52,10 @@ cp .env.example .env
 ```bash
 # Pull data from Monarch Money (interactive login, session cached after first run)
 uv run pf sync
+
+# Connect Plaid through a local browser window, then sync all linked Items
+uv run pf plaid link
+uv run pf plaid sync
 
 # Run the dbt transform
 cd dbt/finance && uv run --project .. dbt seed && uv run --project .. dbt run
@@ -58,6 +66,29 @@ uv run pf render
 # Run the dashboard
 cd dashboard && bun install && bun run sources && bun run dev
 ```
+
+## Plaid migration
+
+Plaid is being brought up as a replacement for Monarch, one institution at a
+time. Until an institution's Plaid data is verified against Monarch,
+Monarch remains the ledger's real input for that institution; Plaid data is
+extracted and stored in parallel so `fct_transaction_reconciliation` can
+compare the two per institution before anything cuts over. Copy the
+account-registry example to `dbt/finance/seeds/account_registry.csv` and add
+one row per source account (both Monarch and Plaid) that belongs to a
+canonical account, then `uv run pf reconcile` to see match/mismatch counts.
+
+## Experimental: hledger on a database
+
+An experimental track is exploring backing hledger's journal storage with a database
+(Postgres for now) instead of a plain-text file — "Option 3" in
+[`docs/ledger/hledger-database-storage.md`](docs/ledger/hledger-database-storage.md), built
+via the storage seam designed in
+[`docs/ledger/storage-seam-design.md`](docs/ledger/storage-seam-design.md). A working
+proof-of-concept that loads a journal from Postgres and checks parse parity lives in
+[`experiments/hledger-pg-poc/`](experiments/hledger-pg-poc/) (`docker compose up --build`).
+This does not change the current pipeline — DuckDB stays canonical and the journal is still
+a rendered export.
 
 ## Project layout
 

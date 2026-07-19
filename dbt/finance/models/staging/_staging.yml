@@ -7,3 +7,10 @@ sources:
       - name: raw_monarch_accounts
       - name: raw_monarch_transactions
       - name: raw_monarch_categories
+
+  - name: plaid
+    schema: main
+    tables:
+      - name: raw_plaid_items
+      - name: raw_plaid_accounts
+      - name: raw_plaid_transactions

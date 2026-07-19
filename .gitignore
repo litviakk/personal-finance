@@ -11,6 +11,8 @@ wheels/
 
 # Secrets
 .env
+.plaid_credentials.json
+.plaid_credentials.json
 
 # Data — never commit real financial data or session credentials
 *.duckdb
@@ -26,6 +28,8 @@ monarch-screens/
 # dbt seeds contain real account names/balances — never commit
 dbt/finance/seeds/account_mapping.csv
 dbt/finance/seeds/opening_balances.csv
+dbt/finance/seeds/account_registry.csv
+dbt/finance/seeds/merchant_master.csv
 dbt/finance/profiles.yml
 dbt/finance/target/
 dbt/finance/logs/
@@ -39,7 +43,11 @@ dashboard/.svelte-kit/
 # Internal research/planning docs — contain real reconciliation figures,
 # account details, and session-specific notes. Public README covers the
 # architecture instead.
-docs/
+docs/*
+!docs/coinstats/
+!docs/coinstats/**
+!docs/ledger/
+!docs/ledger/hledger-database-storage.md
 
 # macOS / editor junk
 .DS_Store

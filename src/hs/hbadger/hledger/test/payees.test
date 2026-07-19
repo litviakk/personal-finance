@@ -1,0 +1,32 @@
+# * payees command
+
+# ** 1. basic payees report
+<
+payee qux
+
+2018/1/1 foo
+  a
+
+2018/1/2 bar | baz
+  a
+
+2018/1/3 foo
+  a
+
+$ hledger -f - payees
+bar
+foo
+qux
+
+# ** 2. used payees
+$ hledger -f - payees --used
+bar
+foo
+
+# ** 3. declared payees
+$ hledger -f - payees --declared
+qux
+
+# ** 4. payees used in transactions matched by a query
+$ hledger -f - payees date:2018-01-03
+foo

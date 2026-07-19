@@ -25,3 +25,20 @@ seeds:
     opening_balances:
       +column_types:
         monarch_account_id: varchar
+    account_registry:
+      +column_types:
+        canonical_account_id: varchar
+        source: varchar
+        source_account_id: varchar
+        hledger_account: varchar
+        display_name: varchar
+        institution: varchar
+        mask: varchar
+    merchant_master:
+      +column_types:
+        canonical_merchant_id: varchar
+        canonical_name: varchar
+        source: varchar
+        provider_merchant_id: varchar
+        alias_name: varchar
+        alias_key: varchar

@@ -1,0 +1,10 @@
+pre-commit:
+  parallel: true
+  jobs:
+    - name: gitleaks
+      glob: "*"
+      run: gitleaks protect --staged --verbose --redact
+
+    - name: block sensitive files
+      glob: "*"
+      run: .lefthook/block-sensitive-files.sh

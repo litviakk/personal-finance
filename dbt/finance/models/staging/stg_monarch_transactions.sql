@@ -12,6 +12,7 @@ select
     (data ->> '$.pending')::boolean as is_pending,
     (data ->> '$.isSplitTransaction')::boolean as is_split_transaction,
     data ->> '$.merchant.name' as merchant_name,
+    data ->> '$.merchant.id' as monarch_merchant_id,
     data ->> '$.notes' as notes,
     data ->> '$.category.id' as monarch_category_id,
     data ->> '$.account.id' as monarch_account_id,
